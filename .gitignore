@@ -218,3 +218,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---- Project-specific (MLDA CW1) ----
+# Raw/processed data are too large for Git (NBI zip ~51 MB; GitHub warns >50 MB).
+# The dataset is submitted in the intranet zip; download steps are in README.
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+# Local environment and notebook autosaves
+.venv/
+.ipynb_checkpoints/
+# OS clutter
+.DS_Store
+Thumbs.db
