@@ -1,17 +1,17 @@
 # bridge-condition-cw
 
-Predicting US highway bridge condition from structural, traffic and climate data.
+Predicting US highway bridge condition (Good / Fair / Poor) from structural, traffic and climate data.
 
 **Module:** 6COSC017C-n Machine Learning and Data Analytics — CW1
 **Student ID:** 00017589
 
-> Status: Week 1 — project setup. Setup and run instructions will be completed as the notebook and app are built.
+> Status: Week 3 — data loading and EDA complete; data preparation and modelling in progress.
 
 ## Problem
 
 Classify each US highway bridge's condition using the FHWA Good / Fair / Poor rule
 (23 CFR 490.409: minimum of NBI Items 58 Deck, 59 Superstructure, 60 Substructure; Item 62 for culverts).
-The final class definition (binary Poor vs Not-Poor, or three classes) is decided after EDA.
+Three-class supervised classification: Good, Fair, Poor.
 
 ## Data sources
 
