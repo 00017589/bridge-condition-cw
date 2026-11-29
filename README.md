@@ -20,7 +20,17 @@ The final class definition (binary Poor vs Not-Poor, or three classes) is decide
 | [FHWA National Bridge Inventory 2025](https://www.fhwa.dot.gov/bridge/nbi/ascii2025.cfm) — *Delimited → Highway Bridges for all States (in a single file)* | Target and bridge features | U.S. Government work, public domain |
 | [NOAA NCEI nClimDiv](https://www.ncei.noaa.gov/pub/data/cirs/climdiv/) — county-level files | Climate exposure features, joined on state + county FIPS | U.S. Government work, public domain |
 
-Raw data is **not** stored in Git (size). Download the files above into `data/raw/` and leave them unmodified.
+Raw data is **not** stored in Git (size). Download these files into `data/raw/` and leave them unmodified:
+
+| File | Source |
+|---|---|
+| `2025hwybronefiledel.zip` (53.3 MB, do not unzip) | https://www.fhwa.dot.gov/bridge/nbi/2025hwybronefiledel.zip |
+| `climdiv-tmincy-v1.0.0-20261105.txt` | NOAA climdiv directory above (saved with a `.txt` extension) |
+| `climdiv-tmaxcy-v1.0.0-20261105.txt` | 〃 |
+| `climdiv-pcpncy-v1.0.0-20261105.txt` | 〃 |
+| `county-readme.txt` | 〃 (format documentation and NOAA state codes) |
+
+Data accessed 28 November 2026.
 
 ## Repository structure
 
