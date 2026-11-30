@@ -232,3 +232,7 @@ data/processed/*
 # OS clutter
 .DS_Store
 Thumbs.db
+
+# Trained models (large binaries; the deployed app model is added explicitly)
+models/*
+!models/.gitkeep
