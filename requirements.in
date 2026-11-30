@@ -1,0 +1,15 @@
+# Top-level dependencies (exact versions). The full lock with hashes is requirements.txt, generated with:
+#   uv pip compile requirements.in --generate-hashes --universal --python-version 3.12 -o requirements.txt
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+seaborn==0.13.2
+pyarrow==26.0.1
+joblib==1.6.0
+streamlit==1.67.0
+plotly==7.2.0
+jupyter==1.1.1
+ipykernel==7.4.0
+nbconvert==7.17.2
