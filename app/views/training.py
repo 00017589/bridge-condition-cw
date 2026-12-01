@@ -10,7 +10,7 @@ from sklearn.metrics import (accuracy_score, balanced_accuracy_score, confusion_
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
-from utils import CLASSES, FEATURES, RANDOM_STATE, build_preprocessor, card_header, footer, hero, load_data
+from utils import kpi, CLASSES, FEATURES, RANDOM_STATE, build_preprocessor, card_header, footer, hero, load_data
 
 df = load_data()
 hero("Train a model",
@@ -84,12 +84,18 @@ with right:
             st.markdown("Tip: start with the defaults, then turn class weighting off and compare the recall on Poor.")
     else:
         m = st.columns(5)
-        m[0].metric("Macro-F1", f"{last['macro']:.3f}")
-        m[1].metric("Balanced accuracy", f"{last['bal']:.3f}")
-        m[2].metric("Recall Poor", f"{last['rpoor']:.3f}")
-        m[3].metric("Train macro-F1", f"{last['train_f1']:.3f}",
-                    help="A much higher training score than validation score means overfitting.")
-        m[4].metric("Fit time", f"{last['fit_s']:.1f}s")
+        kpi(m[0], "Overall score (macro-F1)", f"{last['macro']:.3f}", "Validation split",
+            "Average F1 over Good, Fair and Poor, each class counting equally (1.0 = perfect), on the 25% of the "
+            "selected bridges held out from training.")
+        kpi(m[1], "Balanced accuracy", f"{last['bal']:.3f}", "Validation split",
+            "Average of the recall of the three classes; 0.333 is what random guessing would get.")
+        kpi(m[2], "Poor bridges caught", f"{last['rpoor']:.1%}", "Validation split",
+            "Of the validation bridges that inspectors rated Poor, the share this model flags as Poor (recall).")
+        kpi(m[3], "Score on training data", f"{last['train_f1']:.3f}", f"gap {last['train_f1'] - last['macro']:+.3f}",
+            "Macro-F1 on the bridges the model was trained on. A much higher value than the validation score means "
+            "the model memorises the training data (overfitting).")
+        kpi(m[4], "Training time", f"{last['fit_s']:.1f} s", f"{last['algo'].split()[0].lower()} model",
+            "Time taken to fit the model on this machine.")
         c1, c2 = st.columns(2)
         with c1, st.container(key="card_train_cm"):
             card_header("Confusion matrix", f"{last['algo']} · row-normalised (%)")

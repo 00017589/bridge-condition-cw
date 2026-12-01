@@ -3,7 +3,7 @@ import json
 import plotly.express as px
 import streamlit as st
 
-from utils import MAP_CONFIG, METRICS_FILE, card_header, footer, hero, load_data, section
+from utils import MAP_CONFIG, METRICS_FILE, card_header, kpi, footer, hero, load_data, section
 
 df = load_data()
 metrics = json.loads(METRICS_FILE.read_text())
@@ -15,11 +15,24 @@ hero("Predicting the condition of US highway bridges",
      eyebrow="Machine Learning and Data Analytics · Coursework 1",
      chips=["FHWA National Bridge Inventory 2025", "NOAA nClimDiv climate", "3 models compared", "Gradient boosting"])
 
+cm = metrics["confusion"][metrics["final_model"]]
+poor_total, poor_caught = sum(cm[2]), cm[2][2]
 k = st.columns(4)
-k[0].metric("Bridges in the 2025 inventory", "624,193", help="Highway bridges in the FHWA National Bridge Inventory")
-k[1].metric("Rated Poor", f"{(df['condition'] == 'Poor').mean():.1%}", help="Share in the app sample (6.7% nationally)")
-k[2].metric("Final model macro-F1 (test)", f"{final['macro-F1']:.3f}", delta="baseline 0.221", delta_color="off")
-k[3].metric("Poor bridges found (test recall)", f"{final['TPR Poor']:.0%}", help="Share of truly Poor test bridges the model flags")
+kpi(k[0], "Bridges in the US inventory", "624,193", "Data · FHWA NBI 2025",
+    "Every highway bridge in the FHWA National Bridge Inventory 2025. After removing territories without climate "
+    "data and impossible records, 621,718 bridges were analysed in the notebook.")
+kpi(k[1], "Bridges rated Poor by inspectors", f"{(df['condition'] == 'Poor').mean():.1%}", "Data · 60k app sample",
+    "How common Poor bridges are. This is a fact about the data, no model involved: out of every 1,000 bridges, "
+    "inspectors rated about 66 as Poor. Calculated on the app's random sample of 60,000 bridges; the national figure "
+    "is 6.7%, and the training, validation and test sets all have the same 6.7% because the split was stratified.")
+kpi(k[2], "Overall model score (macro-F1)", f"{final['macro-F1']:.3f}", f"Model · test set, {metrics['n_test']:,} bridges",
+    f"How well the final model classifies all three classes, with Good, Fair and Poor counting equally (1.0 = perfect). "
+    f"Measured on {metrics['n_test']:,} test bridges that were never used for training or tuning. For comparison, "
+    "always guessing 'Fair' scores only 0.221.")
+kpi(k[3], "Poor bridges the model catches", f"{final['TPR Poor']:.1%}", f"Model · test set, {poor_total:,} Poor bridges",
+    f"Of the {poor_total:,} test bridges that inspectors rated Poor, the model correctly flagged {poor_caught:,} "
+    f"({final['TPR Poor']:.0%}) and missed the rest. Also called recall or true positive rate (TPR). Example: of the "
+    "about 66 Poor bridges in every 1,000, the model catches about 48.")
 
 section("Explore", "What you can do in this app")
 items = [

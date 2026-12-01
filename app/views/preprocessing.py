@@ -6,7 +6,7 @@ from sklearn.metrics import f1_score, recall_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
-from utils import (CAT_FEATURES, FEATURES, LABELS, NUM_FEATURES, PRIMARY, RANDOM_STATE, build_preprocessor,
+from utils import (kpi, CAT_FEATURES, FEATURES, LABELS, NUM_FEATURES, PRIMARY, RANDOM_STATE, build_preprocessor,
                    card_header, footer, hero, load_data)
 
 df = load_data()
@@ -85,8 +85,10 @@ with right:
                     pred = pipe.predict(test[FEATURES])
                     y = test["condition"].astype(str)
                 m1, m2 = st.columns(2)
-                m1.metric("Macro-F1 (hold-out)", f"{f1_score(y, pred, average='macro'):.3f}")
-                m2.metric("Recall on Poor", f"{recall_score(y, pred, labels=['Poor'], average='macro'):.3f}")
+                kpi(m1, "Overall score (macro-F1)", f"{f1_score(y, pred, average='macro'):.3f}", "30% hold-out split",
+                    "Average F1 over Good, Fair and Poor (each class counts equally) on bridges held out from training.")
+                kpi(m2, "Poor bridges caught", f"{recall_score(y, pred, labels=['Poor'], average='macro'):.1%}",
+                    "30% hold-out split", "Of the held-out bridges rated Poor by inspectors, the share the model flags as Poor.")
                 if scaler == "none":
                     st.warning("Without scaling, the optimiser struggles with features on very different scales.")
 footer()

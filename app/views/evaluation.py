@@ -5,7 +5,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from utils import (LABELS, CLASS_COLORS, CLASSES, METRICS_FILE, PRIMARY, card_header, engineer_single, footer, hero, load_data,
+from utils import (kpi, LABELS, CLASS_COLORS, CLASSES, METRICS_FILE, PRIMARY, card_header, engineer_single, footer, hero, load_data,
                    load_model)
 
 metrics = json.loads(METRICS_FILE.read_text())
@@ -21,11 +21,23 @@ tab = st.segmented_control("Section", ["Test-set evaluation", "Predict a bridge"
 if tab == "Test-set evaluation":
     res = pd.DataFrame(metrics["results"]).T
     fin = res.loc[final_name]
+    cm_final = metrics["confusion"][final_name]
+    poor_total, poor_caught = sum(cm_final[2]), cm_final[2][2]
+    st.caption(f"Every number on this page comes from the **test set**: {metrics['n_test']:,} bridges that were never "
+               "used for training or tuning.")
     k = st.columns(4)
-    k[0].metric("Macro-F1", f"{fin['macro-F1']:.3f}", delta="baseline 0.221", delta_color="off")
-    k[1].metric("Macro ROC-AUC", f"{fin['macro ROC-AUC (OvR)']:.3f}")
-    k[2].metric("Poor recall (TPR)", f"{fin['TPR Poor']:.3f}")
-    k[3].metric("Poor ROC-AUC", f"{fin['AUC Poor']:.3f}")
+    kpi(k[0], "Overall score (macro-F1)", f"{fin['macro-F1']:.3f}", "Always-'Fair' baseline: 0.221",
+        "How well the model classifies all three classes, with Good, Fair and Poor counting equally (1.0 = perfect). "
+        "It is the average of the per-class F1 scores, so the model cannot score well by ignoring the rare Poor class.")
+    kpi(k[1], "Ranking quality (macro ROC-AUC)", f"{fin['macro ROC-AUC (OvR)']:.3f}", "0.5 = random guessing",
+        "For each class: the chance that a randomly chosen bridge of that class gets a higher score for it than a "
+        "randomly chosen bridge of another class; averaged over Good, Fair and Poor. 1.0 = perfect ranking.")
+    kpi(k[2], "Poor bridges the model catches", f"{fin['TPR Poor']:.1%}", f"{poor_caught:,} of {poor_total:,} Poor bridges",
+        f"Of the {poor_total:,} test bridges that inspectors rated Poor, the model correctly flagged {poor_caught:,} and "
+        "missed the rest. Also called recall or true positive rate (TPR) for the Poor class.")
+    kpi(k[3], "Ranking quality for Poor (ROC-AUC)", f"{fin['AUC Poor']:.3f}", "0.5 = random guessing",
+        "The chance that a randomly chosen Poor bridge gets a higher Poor probability than a randomly chosen non-Poor "
+        "bridge. It does not depend on any threshold, so it shows how well the model ranks bridges by risk.")
 
     with st.container(key="card_eval_table"):
         card_header("Model comparison on the test set", "Best value in each column highlighted")

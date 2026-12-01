@@ -156,6 +156,11 @@ def hero(title: str, subtitle: str, eyebrow: str = "", chips: list[str] | None =
                 unsafe_allow_html=True)
 
 
+def kpi(col, label: str, value: str, tag: str, help: str):
+    """KPI card with a grey source tag under the value (e.g. 'Data · 60k sample' or 'Model · test set')."""
+    col.metric(label, value, delta=tag, delta_color="off", delta_arrow="off", help=help)
+
+
 def card_header(title: str, sub: str = ""):
     st.markdown(f"<div class='card-title'>{title}</div>" + (f"<div class='card-sub'>{sub}</div>" if sub else ""),
                 unsafe_allow_html=True)

@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from utils import (MAP_CONFIG, CAT_FEATURES, CLASS_COLORS, CLASSES, LABELS, NUM_FEATURES, PRIMARY, card_header, footer, hero,
+from utils import (kpi, MAP_CONFIG, CAT_FEATURES, CLASS_COLORS, CLASSES, LABELS, NUM_FEATURES, PRIMARY, card_header, footer, hero,
                    load_data)
 
 df = load_data()
@@ -52,13 +52,18 @@ if d.empty:
 
 # ---------------- KPI cards ----------------
 k = st.columns(5)
-k[0].metric("Bridges selected", f"{len(d):,}", help="Out of 60,000 bridges in the app sample")
+filtered = len(d) < len(df)
+kpi(k[0], "Bridges selected", f"{len(d):,}", "of 60,000 in the app sample",
+    "Number of bridges matching the filters. The app uses a random sample of 60,000 of the 621,718 cleaned bridges "
+    "so that it stays fast; the class mix is the same as in the full data.")
 for col, cls in zip(k[1:4], CLASSES):
     share, base = (d["condition"] == cls).mean(), (df["condition"] == cls).mean()
-    filtered = len(d) < len(df)
-    col.metric(f"{cls}", f"{share:.1%}", delta=f"{(share - base) * 100:+.1f} pp vs all bridges" if filtered else None,
-               delta_color="inverse" if cls == "Poor" else "normal")
-k[4].metric("Median age", f"{d['age'].median():.0f} years")
+    tag = f"{(share - base) * 100:+.1f} pp vs all bridges" if filtered else "Data · inspector ratings"
+    kpi(col, f"Rated {cls} by inspectors", f"{share:.1%}", tag,
+        f"Share of the selected bridges that inspectors rated {cls}. This comes from the data, not from the model. "
+        "When filters are on, the tag compares it with the whole sample (pp = percentage points).")
+kpi(k[4], "Median age", f"{d['age'].median():.0f} years", "Data · 2025 minus year built",
+    "Half of the selected bridges are older than this. Age is the strongest single predictor of condition.")
 
 # ---------------- Views ----------------
 view = st.segmented_control("View", ["Map", "Age", "Categories", "Numeric features", "Climate × age", "Correlation"],
