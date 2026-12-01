@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#F4F6FA"
+secondaryBackgroundColor = "#EEF2F7"
+textColor = "#0F172A"
+linkColor = "#2563EB"
+borderColor = "#E3E8EF"
+showWidgetBorder = true
+baseRadius = "0.75rem"
+buttonRadius = "0.6rem"
+chartCategoricalColors = ["#2563EB", "#4C956C", "#E9C46A", "#BC4749", "#64748B"]
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+headless = true
+enableStaticServing = true
