@@ -38,10 +38,13 @@ data/processed/      cleaned outputs written by the notebook (git-ignored)
 notebooks/           bridge_condition_ml.ipynb: load → EDA → prepare → train → evaluate
 models/              trained pipelines written by the notebook (git-ignored)
 app/                 Streamlit multi-page app
-  Home.py            entry point
-  pages/             exploration, preprocessing, training, evaluation & prediction
+  Home.py            entry point: theme, top navigation bar
+  views/             home, exploration dashboard, preprocessing, training, evaluation & prediction
+  utils.py           shared features, preprocessing and UI helpers
+  static/            US state map shapes (served locally; MIT, Natural Earth data)
   data/, models/     app sample, test metrics and final model (exported by notebook Section 5.7)
-report/figures/      figures exported for the written report
+report/              written report (docx/pdf) and its figures
+.streamlit/          app theme and server settings
 requirements.in      top-level dependencies (exact versions)
 requirements.txt     full dependency lock with hashes (generated from requirements.in)
 Dockerfile           containerised environment
