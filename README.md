@@ -4,6 +4,7 @@ Predicting US highway bridge condition (Good / Fair / Poor) from structural, tra
 
 **Module:** 6COSC017C-n Machine Learning and Data Analytics — CW1
 **Student ID:** 00017589
+**Live app:** https://bridge-condition-cw-3a3vwrkappwbaqfj2u6ze9y.streamlit.app
 
 ## Problem
 
